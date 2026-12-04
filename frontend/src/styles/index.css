@@ -1926,7 +1926,7 @@ td {
 @media (max-width: 900px) {
     .header {
         width: calc(100% - 30px);
-        margin-left: 15px;
+        margin-left: 5px;
         padding: 0 20px;
     }
 
