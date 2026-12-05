@@ -14,6 +14,7 @@ export default function Register() {
         password: ''
     });
 
+      const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState('');
 
     const s = async e => {
@@ -72,6 +73,7 @@ export default function Register() {
                     type="password"
                     placeholder="Password"
                     value={Form.password}
+                    onClick={() => setShowPassword(!showPassword)}
                     onChange={e => SetForm({ ...Form, password: e.target.value })}
                 />
 
