@@ -78,7 +78,7 @@ export default function Register() {
                 <button className="btn">Create account</button>
 
                 <p className="muted">
-                    Already have an account? <Link to="/login">Log in</Link>
+                    Already have an account? <Link style={{ color: "blue" }} to="/login">Log in</Link>
                 </p>
             </form>
 

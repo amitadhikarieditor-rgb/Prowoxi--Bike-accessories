@@ -1,94 +1,85 @@
-
-import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { useAuth } from '../contexts/AuthContext';
-import video from '../styles/285224_medium.mp4';
+import React, { useState, useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../contexts/AuthContext";
+import video from "../styles/285224_medium.mp4";
 
 export default function Login() {
+  useEffect(() => {
+    document.title = "LOGIN- PROWOXI";
+  }, []);
 
-    useEffect(() => {
-        document.title = 'LOGIN- PROWOXI';
-    }, []);
+  const { login } = useAuth();
+  const nav = useNavigate();
 
-    const { login } = useAuth();
-    const nav = useNavigate();
+  const [form, setForm] = useState({
+    email: "",
+    password: "",
+  });
 
-    const [form, setForm] = useState({
-        email: '',
-        password: ''
-    });
+  const [error, setError] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
-    const [error, setError] = useState('');
-    const [showPassword, setShowPassword] = useState(false);
+  const submit = async (event) => {
+    event.preventDefault();
 
-    const submit = async (event) => {
-        event.preventDefault();
+    try {
+      await login(form);
+      nav("/");
+    } catch (err) {
+      setError(err.response?.data?.message || "Login failed");
+    }
+  };
 
-        try {
-            await login(form);
-            nav('/');
-        } catch (err) {
-            setError(err.response?.data?.message || 'Login failed');
-        }
-    };
+  return (
+    <section className="auth">
+      <video className="auth-video" autoPlay muted loop playsInline>
+        <source src={video} type="video/mp4" />
+      </video>
 
-    return (
-        <section className="auth">
+      <form className="form card" onSubmit={submit}>
+        <span className="eyebrow">WELCOME BACK</span>
 
-            <video
-                className="auth-video"
-                autoPlay
-                muted
-                loop
-                playsInline
-            >
-                <source src={video} type="video/mp4" />
-            </video>
+        <h1>Log in</h1>
 
-            <form className="form card" onSubmit={submit}>
-                <span className="eyebrow">WELCOME BACK</span>
+        {error && <div className="alert">{error}</div>}
 
-                <h1>Log in</h1>
+        <input
+          type="email"
+          required
+          placeholder="Email"
+          value={form.email}
+          onChange={(event) => setForm({ ...form, email: event.target.value })}
+        />
 
-                {error && <div className="alert">{error}</div>}
+        <div className="password-wrapper">
+          <input
+            type={showPassword ? "text" : "password"}
+            required
+            placeholder="Password"
+            value={form.password}
+            onChange={(event) =>
+              setForm({ ...form, password: event.target.value })
+            }
+          />
 
-                <input
-                    type="email"
-                    required
-                    placeholder="Email"
-                    value={form.email}
-                    onChange={(event) =>
-                        setForm({ ...form, email: event.target.value })
-                    }
-                />
+          <button
+            type="button"
+            className="password-toggle"
+            onClick={() => setShowPassword(!showPassword)}
+          >
+            {showPassword ? "Hide" : "Show"}
+          </button>
+        </div>
 
-                <div className="password-wrapper">
-                    <input
-                        type={showPassword ? 'text' : 'password'}
-                        required
-                        placeholder="Password"
-                        value={form.password}
-                        onChange={(event) =>
-                            setForm({ ...form, password: event.target.value })
-                        }
-                    />
+        <button className="btn">Log in</button>
 
-                    <button
-                        type="button"
-                        className="password-toggle"
-                        onClick={() => setShowPassword(!showPassword)}
-                    >
-                        {showPassword ? 'Hide' : 'Show'}
-                    </button>
-                </div>
-
-                <button className="btn">Log in</button>
-
-                <p className="muted">
-                    New here? <Link to="/register">Create an account</Link>
-                </p>
-            </form>
-
-        </section>
-    );
+        <p className="muted">
+          New here?{" "}
+          <Link to="/register" style={{ color: "blue" }}>
+            Create an account
+          </Link>
+        </p>
+      </form>
+    </section>
+  );
 }
